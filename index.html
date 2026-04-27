@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Typing Temple — Ancient Indian Temple Typing Speed Test</title>
+  <meta name="description" content="Test your typing speed in an ancient Indian temple with 5 levels and raga music." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════ PILLARS ═══════════ -->
+<div class="pillar pillar-left">
+  <div class="pillar-capital"></div>
+  <div class="flame-wrap"><div class="flame"></div></div>
+  <div class="flame-wrap" style="margin-top:auto;margin-bottom:4rem"><div class="flame"></div></div>
+  <div class="pillar-base"></div>
+</div>
+<div class="pillar pillar-right">
+  <div class="pillar-capital"></div>
+  <div class="flame-wrap"><div class="flame"></div></div>
+  <div class="flame-wrap" style="margin-top:auto;margin-bottom:4rem"><div class="flame"></div></div>
+  <div class="pillar-base"></div>
+</div>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<div class="main">
+
+  <!-- MANDALA -->
+  <div class="mandala-wrap">
+    <svg class="mandala-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="#f59e0b" stroke-width="0.5" opacity="0.3"/>
+      <circle cx="50" cy="50" r="35" fill="none" stroke="#f59e0b" stroke-width="0.5" opacity="0.4"/>
+      <circle cx="50" cy="50" r="25" fill="none" stroke="#f59e0b" stroke-width="0.5" opacity="0.5"/>
+      <circle cx="50" cy="50" r="15" fill="none" stroke="#9a3412" stroke-width="1"/>
+      <!-- 8 petals -->
+      <g fill="none" stroke="#f59e0b" stroke-width="0.6" opacity="0.6">
+        <ellipse cx="50" cy="20" rx="6" ry="15" transform="rotate(0 50 50)"/>
+        <ellipse cx="50" cy="20" rx="6" ry="15" transform="rotate(45 50 50)"/>
+        <ellipse cx="50" cy="20" rx="6" ry="15" transform="rotate(90 50 50)"/>
+        <ellipse cx="50" cy="20" rx="6" ry="15" transform="rotate(135 50 50)"/>
+        <ellipse cx="50" cy="20" rx="6" ry="15" transform="rotate(180 50 50)"/>
+        <ellipse cx="50" cy="20" rx="6" ry="15" transform="rotate(225 50 50)"/>
+        <ellipse cx="50" cy="20" rx="6" ry="15" transform="rotate(270 50 50)"/>
+        <ellipse cx="50" cy="20" rx="6" ry="15" transform="rotate(315 50 50)"/>
+      </g>
+      <!-- Center lotus -->
+      <circle cx="50" cy="50" r="5" fill="#9a3412" stroke="#f59e0b" stroke-width="0.5"/>
+    </svg>
+  </div>
+
+  <!-- HEADER -->
+  <div class="temple-header">
+    <div class="header-divider">
+      <div class="divider-line"></div>
+      <h1 class="temple-title">TYPING TEMPLE</h1>
+      <div class="divider-line"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ MENU SCREEN ═══════════ -->
+  <div id="screen-menu" class="screen active">
+    <div class="level-select">
+      <div id="levelGrid" class="level-grid"></div>
+    </div>
+    <div class="leaderboard">
+      <div class="lb-header">🏆 Hall of Champions</div>
+      <div id="lbRows"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ GAME SCREEN ═══════════ -->
+  <div id="screen-game" class="screen">
+    <div id="currentLevelBadge" class="level-badge">Level 1 — Entrance Hall</div>
+
+    <!-- Stats -->
+    <div class="stats-row" style="margin-top:1rem">
+      <div class="stat-box">
+        <div id="wpmValue" class="stat-value">0</div>
+        <div class="stat-label">Words / Min</div>
+      </div>
+      <div class="stat-box" style="display:flex;align-items:center;gap:0.8rem">
+        <div class="accuracy-ring">
+          <svg viewBox="0 0 60 60" width="60" height="60">
+            <circle class="ring-bg" cx="30" cy="30" r="26"/>
+            <circle id="accRing" class="ring-fg" cx="30" cy="30" r="26" stroke-dasharray="163.36" stroke-dashoffset="0"/>
+          </svg>
+          <div id="accText" class="accuracy-text">100%</div>
+        </div>
+        <div>
+          <div class="stat-label">Purity Score</div>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div id="timeValue" class="stat-value">60</div>
+        <div class="stat-label">Seconds</div>
+      </div>
+    </div>
+
+    <!-- Typing panel -->
+    <div class="typing-panel" onclick="document.getElementById('typingInput').focus()">
+      <div id="typingText" class="typing-text"></div>
+      <input id="typingInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="handleKeyDown(event)" />
+    </div>
+    <div class="typing-hint">Click the panel and start typing. Each keystroke counts.</div>
+
+    <button class="btn-outline" onclick="goMenu()" style="margin-top:1rem">← Back to Temple</button>
+  </div>
+
+  <!-- ═══════════ RESULTS SCREEN ═══════════ -->
+  <div id="screen-results" class="screen">
+    <div id="resultPanel" class="results-panel">
+      <div id="resEmoji" class="result-rank-emoji">🪔</div>
+      <div id="resTitle" class="result-rank-title">Initiate</div>
+
+      <div class="result-stats">
+        <div class="stat-box">
+          <div id="resWPM" class="stat-value">0</div>
+          <div class="stat-label">WPM</div>
+        </div>
+        <div class="stat-box">
+          <div id="resAcc" class="stat-value">0%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+        <div class="stat-box">
+          <div id="resTime" class="stat-value">0s</div>
+          <div class="stat-label">Time Used</div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-gold" onclick="retryLevel()">🔁 Retry</button>
+        <button class="btn-outline" onclick="goMenu()">🚪 Temple Menu</button>
+        <button class="btn-outline" onclick="shareResult()">📸 Save</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
